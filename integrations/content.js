@@ -243,6 +243,14 @@ window.T = {
      "m"
     ],
     [
+     "متن‌ها (UX writing)",
+     "توضیح هر کارت یک جمله‌ی تبلیغاتی دوخطی است («Scan a QR code and your WhatsApp number is in ZeySale. Every customer who writes to it…») که کاربرِ در حال گشتن نمی‌خواند. دکمه‌ی «Request an integration» هم کاری غیر از اسمش می‌کند.",
+     "هر کارت فقط یک خط کاری دارد که می‌گوید اتصال چطور است: «Scan a QR code»، «Paste a bot token»، «Connect your mailbox». دکمه‌ها می‌گویند چه می‌شود: «Notify me»، «Get notified»، «Can’t find your tool?». خط خلاصه یک جمله‌ی ثابت با عدد است. اگر جست‌وجو نتیجه نداشته باشد، متن می‌گوید چه پیدا نشد و قدم بعد چیست.",
+     "کاربر اسکن می‌کند و نمی‌خواند؛ متن کوتاه که با فعل شروع می‌شود کار بعدی را روشن می‌کند.",
+     "UX writing · NN/g (scanning)",
+     "m"
+    ],
+    [
      "موبایل و دسترس‌پذیری",
      "در موبایل دکمه‌های فیلتر بدون هیچ نشانه‌ای از کنار صفحه بیرون زده‌اند و کاربر نمی‌فهمد گزینه‌ی دیگری هم هست.",
      "ردیف فیلتر اسکرول می‌شود و فیلتر انتخاب‌شده وسط می‌آید. همه‌ی دکمه‌ها و لینک‌ها حداقل ۲۴ پیکسل‌اند. تعداد نتیجه‌ها برای صفحه‌خوان خوانده می‌شود، فیلتر فعال برای صفحه‌خوان مشخص است، و پنجره‌ها با Esc بسته می‌شوند و فوکوس به جای قبل برمی‌گردد.",
@@ -508,6 +516,14 @@ window.T = {
      "“Can’t find your tool?” opens a two-field form on the same page.",
      "A button should do what it says.",
      "Consistency (H4)",
+     "m"
+    ],
+    [
+     "Copy (UX writing)",
+     "Each card carries a two-line marketing sentence (“Scan a QR code and your WhatsApp number is in ZeySale. Every customer who writes to it…”) that people scanning the page don’t read. The “Request an integration” button does something other than what it says.",
+     "Each card has one practical line that says how setup works: “Scan a QR code”, “Paste a bot token”, “Connect your mailbox”. Buttons say what happens: “Notify me”, “Get notified”, “Can’t find your tool?”. The summary line is one fixed sentence with numbers. When a search finds nothing, the copy says what wasn’t found and what to do next.",
+     "People scan rather than read; short lines that start with a verb make the next step clear.",
+     "UX writing · NN/g (scanning)",
      "m"
     ],
     [

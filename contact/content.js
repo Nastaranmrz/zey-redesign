@@ -168,12 +168,12 @@ window.T = {
      "h"
     ],
     [
-     "برچسب‌ها و نمونه‌ها",
-     "«Service category» زبان شرکت است، نه کاربر. فیلد تلفن نمونه ندارد و معلوم نیست کد کشور لازم است یا نه. لیست زمان با «Choose a timeline» شروع می‌شود، در حالی که خیلی‌ها هنوز زمان مشخصی ندارند.",
-     "برچسب‌ها کوتاه و روشن شدند: «What do you need?»، «Email»، «Company». تلفن نمونه گرفت (<span class=\"ltr\">+1 555 123 4567</span>). در لیست زمان «Flexible / not sure» پیش‌فرض شد و «ASAP» شد «As soon as possible».",
-     "کاربر با کلمه‌های خودش سریع‌تر می‌فهمد چه بنویسد.",
-     "Match real world (H2)",
-     "l"
+     "متن‌های فرم (UX writing)",
+     "متن‌ها زبان شرکت‌اند، نه زبان کاربر: «Service category»، «Detailed project description»، دکمه‌ی «Send Inquiry». فیلد تلفن نمونه ندارد و معلوم نیست کد کشور لازم است یا نه. لیست زمان با «Choose a timeline» شروع می‌شود، در حالی که خیلی‌ها هنوز زمان مشخصی ندارند.",
+     "همه‌ی متن‌ها از دید کاربر بازنویسی شدند: «What do you need?»، «Describe your project» با یک سؤال راهنما و یک مثال واقعی، دکمه‌ی «Send my request». تلفن نمونه گرفت (<span class=\"ltr\">+1 555 123 4567</span>). در لیست زمان «Flexible / not sure» پیش‌فرض شد و «ASAP» شد «As soon as possible». متن زیر تیتر به یک وعده‌ی کوتاه رسید و پیام‌های خطا می‌گویند چطور درستش کنی.",
+     "کاربر با کلمه‌های خودش سریع‌تر می‌فهمد چه بنویسد، و دکمه می‌گوید با کلیک چه اتفاقی می‌افتد.",
+     "UX writing · Match real world (H2)",
+     "m"
     ],
     [
      "خطا راه درست کردن را نمی‌گوید",
@@ -445,12 +445,12 @@ window.T = {
      "h"
     ],
     [
-     "Labels and examples",
-     "“Service category” is the company’s wording, not the user’s. The phone field has no example, so it isn’t clear whether a country code is needed. The timeline list starts with “Choose a timeline”, though many people don’t have a date yet.",
-     "Short, clear labels: “What do you need?”, “Email”, “Company”. The phone has an example (<span class=\"ltr\">+1 555 123 4567</span>). The timeline defaults to “Flexible / not sure”, and “ASAP” became “As soon as possible”.",
-     "In their own words people understand faster what to write.",
-     "Match real world (H2)",
-     "l"
+     "Form copy (UX writing)",
+     "The copy speaks the company’s language, not the user’s: “Service category”, “Detailed project description”, a “Send Inquiry” button. The phone field has no example, so it isn’t clear whether a country code is needed. The timeline list starts with “Choose a timeline”, though many people don’t have a date yet.",
+     "All copy was rewritten from the user’s side: “What do you need?”, “Describe your project” with a guiding question and a real example, a “Send my request” button. The phone has an example (<span class=\"ltr\">+1 555 123 4567</span>). The timeline defaults to “Flexible / not sure”, and “ASAP” became “As soon as possible”. The text under the headline became one short promise, and error messages say how to fix the problem.",
+     "In their own words people understand faster what to write, and the button says what happens when they click.",
+     "UX writing · Match real world (H2)",
+     "m"
     ],
     [
      "Errors don’t say how to fix them",
