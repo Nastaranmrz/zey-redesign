@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redesign case studies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5fa;--paper:#fff;--ink:#121118;--muted:#6c6979;--line:#e5e3ee}
+@media (prefers-color-scheme:dark){:root{--bg:#09090d;--paper:#121219;--ink:#f3f3f7;--muted:#9795a6;--line:rgba(255,255,255,.1)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 Manrope,system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:72px 24px}
+h1{margin:0 0 8px;font-size:clamp(32px,5vw,48px);font-weight:800;letter-spacing:-.03em}
+.lead{margin:0 0 40px;color:var(--muted);font-size:18px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{display:flex;flex-direction:column;padding:28px;border-radius:24px;background:var(--paper);border:1px solid var(--line)}
+.site{color:var(--muted);font-size:14px;font-weight:700}
+.card h2{margin:4px 0 6px;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.card p{margin:0 0 22px;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--ink)}
+.acts a.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acts a:hover{border-color:var(--ink)}
+.acts a:focus-visible{outline:3px solid #5a3ff0;outline-offset:2px}
+@media (max-width:700px){.cards{grid-template-columns:1fr}main{padding:48px 16px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Redesign case studies</h1>
+  <p class="lead">Two pages, each redesigned with the same method: the user’s job, a walkthrough of the live site, a heuristic evaluation, decisions with reasons, and measuring again.</p>
+  <div class="cards">
+    <section class="card" aria-labelledby="c1">
+      <span class="site">zeyweb.com/contact</span>
+      <h2 id="c1">Contact</h2>
+      <p>The quote request form.</p>
+      <div class="acts"><a class="pri" href="contact/?lang=en">Case study</a><a href="contact/prototype/contact/index.html">Live design ↗</a></div>
+    </section>
+    <section class="card" aria-labelledby="c2">
+      <span class="site">zeysale.com/integrations</span>
+      <h2 id="c2">Integrations</h2>
+      <p>The list of apps that connect to the product.</p>
+      <div class="acts"><a class="pri" href="integrations/?lang=en">Case study</a><a href="integrations/prototype/index.html">Live design ↗</a></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
