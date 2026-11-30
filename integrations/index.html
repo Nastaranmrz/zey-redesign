@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Integrations — redesign proposal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -181,6 +182,7 @@ main{padding:28px 0 64px}
 #dlg-list::-webkit-scrollbar-thumb{background:#cfc6ff;border-radius:999px;border:3px solid transparent;background-clip:padding-box;min-height:40px}
 #dlg-list::-webkit-scrollbar-thumb:hover{background:#5a3ff0;background-clip:padding-box}
 @supports not selector(::-webkit-scrollbar){#dlg-list{scrollbar-width:thin;scrollbar-color:#cfc6ff transparent}}
+@media (max-height:700px){#dlg-list{max-height:30vh}}
 #dlg-list fieldset{border:0;padding:0;margin:0 0 14px;display:grid;gap:6px;min-width:0}
 #dlg-list fieldset:last-child{margin-bottom:0}
 #dlg-list legend{display:block;width:100%;padding:0;margin:0 0 6px}
@@ -304,13 +306,13 @@ body{position:relative;overflow-x:hidden;background:#fbfaff}
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#" aria-label="Home"><i aria-hidden="true"></i>Brand</a>
-    <nav class="nav" aria-label="Main"><a href="#">Product</a><a href="#">Industries</a><a href="#">Pricing</a><a href="#">Help</a></nav>
-    <div class="cta"><a class="btn btn-ghost btn-sm" href="#">Log in</a><a class="btn btn-primary btn-sm" href="#">Try it free</a>
+    <a class="logo" href="#" aria-label="Home" data-todo="Home"><i aria-hidden="true"></i>Brand</a>
+    <nav class="nav" aria-label="Main"><a href="#" data-todo="Product">Product</a><a href="#" data-todo="Industries">Industries</a><a href="#" data-todo="Pricing">Pricing</a><a href="#" data-todo="Help">Help</a></nav>
+    <div class="cta"><a class="btn btn-ghost btn-sm" href="#" data-todo="Log in">Log in</a><a class="btn btn-primary btn-sm" href="#" data-todo="Free trial">Try it free</a>
       <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button></div>
   </div>
   <nav class="mnav" id="mnav" aria-label="Main" hidden><div class="wrap">
-    <a href="#" data-todo="Product">Product</a><a href="#" aria-current="page">Integrations</a><a href="#" data-todo="Industries">Industries</a><a href="#" data-todo="Pricing">Pricing</a><a href="#" data-todo="Help">Help</a>
+    <a href="#" data-todo="Product">Product</a><a href="#" data-todo="Industries">Industries</a><a href="#" data-todo="Pricing">Pricing</a><a href="#" data-todo="Help">Help</a>
     <a class="btn btn-ghost" href="#" data-todo="Log in">Log in</a>
   </div></nav>
 </header>
@@ -319,8 +321,8 @@ body{position:relative;overflow-x:hidden;background:#fbfaff}
 <section class="hero">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><ol>
-      <li><a href="#">Home</a></li>
-      <li><a href="#">Product</a></li>
+      <li><a href="#" data-todo="Home">Home</a></li>
+      <li><a href="#" data-todo="Product">Product</a></li>
       <li><span aria-current="page">Integrations</span></li>
     </ol></nav>
     <h1>Integrations</h1>
@@ -338,7 +340,7 @@ body{position:relative;overflow-x:hidden;background:#fbfaff}
       </div>
       <div class="row2" role="group" aria-label="Filter by category" id="cats"></div>
     </div>
-    <div class="summary" id="summary" aria-live="polite"></div>
+    <div class="summary" id="summary"><span id="sum-n" aria-live="polite"></span><a class="sum-cta" href="#" data-todo="Free trial">Try every available one free for 3 days →</a></div>
   </div>
 </div>
 
@@ -351,7 +353,7 @@ body{position:relative;overflow-x:hidden;background:#fbfaff}
       <p>Many tools can already connect through webhooks in automations. Or tell us what you need and we'll let you know when it's built.</p>
       <div class="acts">
         <a class="btn btn-primary" href="#request" id="empty-req">Request this integration</a>
-        <a class="btn btn-ghost" href="#">How webhooks work</a>
+        <a class="btn btn-ghost" href="#" data-todo="Webhooks guide">How webhooks work</a>
         <button class="btn btn-ghost" type="button" id="empty-reset">Clear filters</button>
       </div>
     </div>
@@ -361,7 +363,7 @@ body{position:relative;overflow-x:hidden;background:#fbfaff}
     <section class="request" id="request" aria-labelledby="h-req">
       <div class="req-text">
         <h2 id="h-req">Can't find your tool?</h2>
-        <p>Tell us what to connect next. Need it today? <a class="hit" href="#">Webhooks work in both directions →</a></p>
+        <p>Tell us what to connect next. Need it today? <a class="hit" href="#" data-todo="Webhooks guide">Webhooks work in both directions →</a></p>
       </div>
       <button class="btn btn-cta" type="button" id="req-open">Request an integration</button>
     </section>
@@ -374,7 +376,7 @@ body{position:relative;overflow-x:hidden;background:#fbfaff}
       <label for="req-tool">Which tool?</label>
       <input id="req-tool" name="tool" placeholder="e.g. HubSpot" required>
       <label for="req-mail">Work email</label>
-      <input id="req-mail" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+      <input id="req-mail" name="email" type="email" placeholder="you@company.com" autocomplete="email" required aria-describedby="req-err">
       <div class="err" id="req-err" aria-live="polite"></div>
       <div class="acts">
         <button class="btn btn-ghost" type="button" id="req-cancel">Cancel</button>
@@ -392,7 +394,7 @@ body{position:relative;overflow-x:hidden;background:#fbfaff}
     <p id="dlg-p">Pick the integrations you want. We'll email you once, on the day each one is ready.</p>
     <div id="dlg-list"></div>
     <label for="dlg-mail">Work email</label>
-    <input id="dlg-mail" type="email" autocomplete="email" placeholder="you@company.com">
+    <input id="dlg-mail" type="email" autocomplete="email" placeholder="you@company.com" aria-describedby="dlg-err">
     <div class="err" id="dlg-err" aria-live="polite"></div>
     <div class="acts">
       <button class="btn btn-ghost" value="cancel" type="button" id="dlg-cancel">Cancel</button>
@@ -423,7 +425,7 @@ const DATA = [
  {id:"website-chat",name:"Website chat",cat:"msg",st:"live",c:"#5b4bdb",m:"WC",d:"Add a chat bubble to your site. Conversations join the same inbox.",how:"Paste one line of code",kw:"widget live chat site"},
  {id:"telegram",name:"Telegram",cat:"msg",st:"live",c:"#2a9fd8",m:"TG",d:"Reply to Telegram chats from the inbox; answers go back through your bot.",how:"Paste a bot token",kw:"bot botfather messages"},
  {id:"email",name:"Email",cat:"msg",st:"live",c:"#d4402f",m:"@",d:"Emails become conversations; your team replies from your own address, same thread.",how:"Connect your mailbox",kw:"mail inbox gmail outlook"},
- {id:"zey-agent",name:"AI co-pilot",cat:"ai",st:"built",c:"#6a3fd6",m:"AI",d:"Drafts replies, follows up quiet leads and tidies your CRM. Nothing is sent without your approval.",how:"Built in, nothing to connect",kw:"agent assistant zey copilot"},
+ {id:"zey-agent",name:"Zey agent",cat:"ai",st:"built",c:"#6a3fd6",m:"AI",d:"Drafts replies, follows up quiet leads and tidies your CRM. Nothing is sent without your approval.",how:"Built in, nothing to connect",kw:"agent assistant zey copilot"},
  {id:"ai-assistant",name:"AI assistant",cat:"ai",st:"built",c:"#7b52e0",m:"AI",d:"Replies, books, creates orders or hands off to a teammate. Every action can be undone.",how:"Built in, switch on",kw:"autopilot bot automation"},
  {id:"ai-knowledge",name:"AI knowledge",cat:"ai",st:"built",c:"#4d5ad6",m:"KB",d:"Upload documents, Q&A or your website so the AI answers from your own content.",how:"Built in, upload files",kw:"docs faq pdf knowledge base"},
  {id:"whatsapp-business-api",name:"WhatsApp Business API",cat:"msg",st:"soon",c:"#137a45",m:"WA",d:"Meta's official API with message templates and a verified business profile.",until:"Link your number by QR code and start today.",kw:"meta cloud api templates"},
@@ -455,9 +457,9 @@ function matches(x, ignore){
   const toks = state.q.toLowerCase().split(/\s+/).filter(Boolean);
   if (!toks.length) return true;
   const hay = (x.name+" "+x.d+" "+(x.until||"")+" "+x.kw+" "+CATS[x.cat]).toLowerCase();
-  const name = x.name.toLowerCase();
-  // a hit on the name alone is enough ("instagram dm"); otherwise every word must match
-  return toks.some(t => name.includes(t) && t.length > 2) || toks.every(t => hay.includes(t));
+  const words = hay.split(/[^a-z0-9]+/).filter(Boolean);
+  // every word typed must match: short words ("dm") a whole word, longer ones the start of a word
+  return toks.every(t => words.some(w => t.length <= 2 ? w === t : w.startsWith(t)));
 }
 
 function renderFilters(){
@@ -509,7 +511,7 @@ function render(){
   $("#empty-h").textContent = state.q ? "No integration matches \u201c"+state.q+"\u201d" : "No integration matches these filters";
   const nLive = res.filter(isAvail).length, nSoon = res.length - nLive;
   /* same sentence for every filter; only the numbers change */
-  $("#summary").innerHTML = '<span>'+nLive+' available now \u00b7 '+nSoon+' coming soon \u00b7</span><a class="sum-cta" href="#">Try every available one free for 3 days \u2192</a>';
+  $("#sum-n").textContent = nLive+" available now \u00b7 "+nSoon+" coming soon \u00b7";
   $("#clear").style.display = state.q ? "block" : "none";
 }
 
@@ -572,8 +574,8 @@ $("#dlg-form").addEventListener("submit", e => {
   const chosen = picks.filter(i => i.checked).map(i => i.value);
   const v = $("#dlg-mail").value.trim();
   if (!chosen.length){ $("#dlg-err").textContent = "Pick at least one integration"; picks[0].focus(); return; }
-  if (!validMail(v)){ $("#dlg-err").textContent = "Enter an email like you@company.com"; $("#dlg-mail").focus(); return; }
-  savedEmail = v;
+  if (!validMail(v)){ $("#dlg-err").textContent = "Enter an email like you@company.com"; $("#dlg-mail").setAttribute("aria-invalid","true"); $("#dlg-mail").focus(); return; }
+  savedEmail = v; $("#dlg-mail").removeAttribute("aria-invalid");
   picks.forEach(i => i.checked ? notified.add(i.value) : notified.delete(i.value));
   dlg.close(); render();
   const names = chosen.map(id => DATA.find(d=>d.id===id).name);
@@ -598,7 +600,7 @@ $("#req-form").addEventListener("submit", e => {
   e.preventDefault();
   const tool = $("#req-tool").value.trim(), mail = $("#req-mail").value.trim();
   if (!tool){ $("#req-err").textContent = "Tell us which tool you need"; $("#req-tool").focus(); return; }
-  if (!validMail(mail)){ $("#req-err").textContent = "Enter an email like you@company.com"; $("#req-mail").focus(); return; }
+  if (!validMail(mail)){ $("#req-err").textContent = "Enter an email like you@company.com"; $("#req-mail").setAttribute("aria-invalid","true"); $("#req-mail").focus(); return; }
   savedEmail = savedEmail || mail;
   reqDlg.close();
   toast(`Thanks! Request for ${tool} received. We'll email ${mail} when it's on the way.`);
@@ -615,6 +617,12 @@ mnav.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !mnav.hidden) { menu(false); burger.focus(); } });
 addEventListener("resize", () => { if (innerWidth > 760 && !mnav.hidden) menu(false); });
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-todo], a.tile[href^='#']"); if (!a || a.closest("#mnav")) return;
+  e.preventDefault();
+  const what = a.dataset.todo || ((a.querySelector(".t-name") || a).textContent.trim() + " setup guide");
+  toast(what + " is not part of this prototype.");
+});
 let tt; function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),3200); }
 render();
 </script>
